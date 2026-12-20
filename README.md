@@ -1,73 +1,119 @@
-# Wazuh Endpoint Monitoring
+# Windows Endpoint Monitoring & Wazuh SOC Lab
 
-Windows endpoint monitoring and threat detection project using Wazuh, Sysmon, Active Directory, and Group Policy.
+**Author:** ABDULLAH AL-METHAN  
+**Project Type:** Hands-on Cybersecurity & Windows Endpoint Monitoring Lab
 
-## Project Overview
+## 1. Project Overview
 
-This project demonstrates endpoint security monitoring in a Windows Server environment using Wazuh and Sysmon.
+This project demonstrates the implementation of a Windows endpoint monitoring environment using Wazuh SIEM, Sysmon, Active Directory, DNS, and Group Policy.
 
-The project focuses on deploying security monitoring components through Group Policy and collecting endpoint security events from Windows endpoints.
+The lab focuses on centralized security monitoring, endpoint event collection, file integrity monitoring, and security event detection.
 
-## Technologies & Tools
+## 2. Project Objectives
 
-- Wazuh
-- Wazuh Agent
-- Sysmon
-- Windows Server
-- Active Directory
-- Group Policy
-- PowerShell
-- Windows CMD
+- Build a Windows Server domain environment.
+- Configure Active Directory and DNS.
+- Deploy Wazuh agents to Windows endpoints.
+- Collect endpoint telemetry using Sysmon.
+- Monitor file and system activity.
+- Detect suspicious activities through Wazuh.
+- Centralize security events and alerts.
 
-## Project Features
+## 3. Technologies & Tools
 
-- Wazuh Agent deployment
-- Sysmon installation and configuration
-- Centralized endpoint monitoring
-- Group Policy-based deployment
-- Windows security event monitoring
+| Technology | Purpose |
+|---|---|
+| Windows Server | Domain infrastructure |
+| Active Directory | Centralized identity management |
+| DNS | Domain name resolution |
+| Group Policy (GPO) | Centralized endpoint configuration |
+| Wazuh SIEM | Security monitoring and threat detection |
+| Wazuh Agent | Endpoint event collection |
+| Sysmon | Detailed Windows system telemetry |
+| MSI / MST | Agent installation customization |
+| VirtualBox | Virtual lab environment |
+
+## 4. Project Architecture
+
+The lab consists of:
+
+- Windows Server Domain Controller
+- Windows client endpoints
+- Wazuh Manager
+- Wazuh Indexer
+- Wazuh Dashboard
+- Sysmon-enabled Windows endpoints
+
+**Management and monitoring flow:**
+
+Windows Endpoints → Wazuh Agents → Wazuh Manager → Wazuh Indexer → Wazuh Dashboard
+
+## 5. Implementation
+
+### 5.1 Windows Domain Infrastructure
+- Installed and configured Windows Server.
+- Created the Active Directory domain.
+- Configured DNS services.
+- Organized domain users and computers.
+
+### 5.2 Wazuh Deployment
+- Installed Wazuh Manager, Indexer, and Dashboard.
+- Configured Windows agent communication.
+- Prepared MSI and MST installation packages.
+- Configured Group Policy Software Installation for agent deployment.
+
+### 5.3 Endpoint Monitoring
+- Integrated Sysmon with Windows endpoints.
+- Configured Wazuh agent event collection.
+- Enabled File Integrity Monitoring (FIM).
+- Monitored Windows security events.
+
+### 5.4 Security Monitoring
+- Reviewed endpoint events through the Wazuh Dashboard.
+- Examined security alerts.
+- Investigated monitoring and connectivity issues.
+
+## 6. Security Monitoring Capabilities
+
+- Windows Security Event Monitoring
+- Sysmon Event Collection
 - File Integrity Monitoring (FIM)
-- Endpoint threat detection
-- Windows event log collection
+- Endpoint Visibility
+- Security Alert Analysis
+- Centralized Log Management
 
-## Project Environment
+## 7. Repository Structure
 
-- Windows Server
-- Active Directory Domain
-- Group Policy
-- Wazuh Server
-- Windows Endpoint
+```text
+wazuh-endpoint-monitoring/
+│
+├── README.md
+├── Install-Sysmon.cmd
+├── ossec.conf.example
+└── sysmonconfig.xml
+```
 
-## Repository Files
+Additional documentation and project screenshots will be organized in dedicated folders.
 
-- `Install-Sysmon.cmd` — Script used to install Sysmon on Windows endpoints.
-- `sysmonconfig.xml` — Sysmon configuration used for endpoint event collection.
-- `ossec.conf.example` — Example Wazuh Agent configuration for endpoint monitoring.
-- `README.md` — Project documentation.
+## 8. Project Documentation
 
-## Deployment Overview
+The project documentation includes implementation screenshots, configuration examples, deployment procedures, and lab results.
 
-1. Configure the Windows Server and Active Directory environment.
-2. Create and configure the required Group Policy.
-3. Deploy Sysmon to Windows endpoints.
-4. Configure the Wazuh Agent.
-5. Connect the endpoint to the Wazuh Manager.
-6. Collect Windows security events and Sysmon events.
-7. Monitor endpoint activity through the Wazuh platform.
+## 9. Learning Outcomes
 
-## Project Purpose
-
-The purpose of this project is to demonstrate practical experience with:
+Through this project, I gained practical experience in:
 
 - Windows Server administration
-- Active Directory
-- Group Policy
-- Endpoint monitoring
-- Security event collection
-- Sysmon
-- Wazuh
-- Basic threat detection
+- Active Directory and DNS
+- Group Policy management
+- Wazuh SIEM deployment
+- Windows endpoint monitoring
+- Sysmon integration
+- Security event investigation
+- Troubleshooting and log analysis
 
-## Disclaimer
+## 10. Disclaimer
 
-This project was created as a personal cybersecurity and Windows administration lab for learning and demonstration purposes.
+This project was developed in a controlled virtual lab environment for educational and professional development purposes.
+
+All configurations and examples are intended for lab use and should be reviewed before production deployment.
